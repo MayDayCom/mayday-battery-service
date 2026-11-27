@@ -513,3 +513,89 @@ body:has(.request-page){background:#e4ebed}
   .request-page .top-links{margin-left:auto}
   .request-page .workmark{display:none}
 }
+
+/* Steel-blue administration pages, matching the public request form. */
+body:has(.admin-page){background:#e4ebed}
+.admin-page{
+  --ink:#193746;--muted:#526974;--quiet:#526974;--line:#c9d7dc;--surface:#f9fcfc;
+  --paper:#e4ebed;--accent:#a32e27;--accent-soft:#fff0e8;--blue:#174c61;
+  --blue-soft:#d7e5e8;--steel:#245b70;--support:#345260;
+  color:var(--ink);color-scheme:light;max-width:1160px;padding:0 32px;
+}
+.admin-page .top{height:72px;min-height:72px;display:flex;gap:16px;padding:0;border-bottom:1px solid var(--line)}
+.admin-page .brand{gap:12px;font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink)}
+.admin-page .brand small{color:var(--muted);font-size:12px;letter-spacing:0}
+.admin-page .brandmark{width:40px;height:40px;border-radius:8px;border:1px solid #a9c0c8;color:var(--blue);background:#d7e5e8}
+.admin-page .top-links{gap:24px;width:auto}
+.admin-page .channel-link,.admin-page .admin-link{color:var(--muted);font-size:13px;font-weight:500}
+.admin-page .channel-link:hover,.admin-page .admin-link:hover{color:var(--ink)}
+.admin-page .card,.admin-page .request-card,.admin-page .empty{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.admin-page .admin-title{margin:10px 0 24px;padding:24px 28px;border-radius:8px;background:#164759;color:#fff}
+.admin-page .admin-title h1{color:#fff;font-weight:600;letter-spacing:-.025em}
+.admin-page .admin-title p,.admin-page .admin-title .eyebrow{color:#dcebf0}
+.admin-page .eyebrow{font-weight:600;letter-spacing:0;color:var(--steel)}
+.admin-page .admin-title .secondary{background:#f9fcfc;border-color:#d7e5e8;color:var(--blue)}
+.admin-page .admin-title .secondary:hover{background:#e4ebed}
+.admin-page .primary{background:var(--blue);color:#fff;border:0;border-radius:8px;font-weight:600;min-height:44px}
+.admin-page .primary:hover{background:#123b4c}
+.admin-page .secondary,.admin-page .add-btn{background:#fff;border:1px solid var(--line);color:var(--support);border-radius:8px}
+.admin-page .secondary:hover,.admin-page .add-btn:hover{background:#edf3f5}
+.admin-page .field>span,.admin-page .admin-edit label{color:var(--ink)}
+.admin-page .admin-login>p{color:var(--muted)}
+.admin-page .field input,.admin-page .field textarea,.admin-page .field select,.admin-page .toolbar select,.admin-page .search input,.admin-page .admin-edit input,.admin-page .admin-edit textarea{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px}
+.admin-page .search{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted)}
+.admin-page .search input{border:0;background:transparent}
+.admin-page .field input::placeholder,.admin-page .field textarea::placeholder,.admin-page .search input::placeholder,.admin-page .admin-edit input::placeholder,.admin-page .admin-edit textarea::placeholder{color:var(--muted);opacity:.85}
+.admin-page .field input:focus,.admin-page .field textarea:focus,.admin-page .field select:focus,.admin-page .admin-edit input:focus,.admin-page .admin-edit textarea:focus{border-color:var(--steel);box-shadow:0 0 0 2px #245b7020}
+.admin-page :focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.admin-page .request-list{gap:16px}
+.admin-page .request-card{padding:16px}
+.admin-page .request-top h2{color:var(--ink);font-weight:600}
+.admin-page .request-top h2 small,.admin-page .request-top p,.admin-page .date,.admin-page .email-address{color:var(--muted)}
+.admin-page .status-select{background:#edf3f5;border-color:#bbced6;color:var(--blue);border-radius:8px}
+.admin-page .reply-link{background:#edf3f5;color:var(--blue);border-color:#b9cfd7;border-radius:7px}
+.admin-page .reply-link:hover{background:#dcebf0}
+.admin-page .request-batteries>div{background:#edf3f5;color:var(--steel)}
+.admin-page .request-batteries b,.admin-page .detail>b{color:var(--ink)}
+.admin-page .request-batteries small,.admin-page .detail p{color:var(--support)}
+.admin-page .detail,.admin-page .admin-edit{border-color:var(--line);color:var(--ink)}
+.admin-page .detail .extra{background:#f2f6f7;color:var(--support);border-left-color:#8caab6}
+.admin-page .admin-edit label:first-child span{color:var(--muted)}
+.admin-page .error{background:#fff0e8;border-color:#d6a29b;color:#a32e27}
+.admin-page .notice{background:#edf3f5;border-color:#b9cfd7;color:var(--blue)}
+.admin-page .empty{color:var(--muted)}
+.admin-page footer{color:var(--muted)}
+.admin-page .request-card-actions{display:flex;justify-content:flex-end;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.admin-page .delete-request{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:36px;border:1px solid #d9aca6;border-radius:7px;background:#fff8f5;color:#a32e27;font-size:12px;font-weight:600;cursor:pointer}
+.admin-page .delete-request:hover{background:#fce5dc}
+.admin-page .delete-request:disabled,.admin-page .delete-confirm:disabled{opacity:.55;cursor:not-allowed}
+.admin-page .delete-dialog{width:min(440px,calc(100% - 32px));max-width:none;margin:auto;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px #19374624;text-align:left}
+.admin-page .delete-dialog::backdrop{background:#192f3a80}
+.admin-page .delete-dialog-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:#fff0e8;color:#a32e27;margin-bottom:12px}
+.admin-page .delete-dialog h2{font-size:19px;line-height:1.45;margin:0 0 12px;font-weight:600}
+.admin-page .delete-target{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:0 0 12px;background:#edf3f5}
+.admin-page .delete-target strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.admin-page .delete-target span{color:var(--muted);font-size:12px}
+.admin-page .delete-dialog p{margin:0;color:var(--support);font-size:13px;line-height:1.7}
+.admin-page .delete-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.admin-page .delete-dialog-actions button{min-height:44px;padding:0 16px;font-size:13px;min-width:84px}
+.admin-page .delete-confirm{background:#a32e27;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer}
+.admin-page .delete-confirm:hover:not(:disabled){background:#822520}
+@media(max-width:720px){
+  .admin-page{padding:0 16px}
+  .admin-page .top{height:64px;min-height:64px;gap:8px}
+  .admin-page .brand{font-size:15px;gap:8px}
+  .admin-page .brandmark{width:36px;height:36px}
+  .admin-page .brand small{font-size:11px}
+  .admin-page .top-links{gap:12px}
+  .admin-page .admin-link,.admin-page .channel-link{font-size:11px;gap:4px}
+  .admin-page .admin-title{margin:8px 0 16px;padding:20px 16px}
+  .admin-page .request-list{gap:12px}
+  .admin-page .request-card{padding:14px}
+  .admin-page .delete-request{min-height:42px}
+}
+@media(max-width:410px){
+  .admin-page .top{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 0;gap:8px}
+  .admin-page .top-links{margin-left:auto}
+  .admin-page .delete-dialog{padding:20px}
+}
