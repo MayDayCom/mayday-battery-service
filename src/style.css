@@ -515,7 +515,8 @@ body:has(.request-page){background:#e4ebed}
 }
 
 /* Steel-blue administration pages, matching the public request form. */
-body:has(.admin-page){background:#e4ebed}
+html:has(.admin-page){background:#e4ebed;color-scheme:light}
+body:has(.admin-page){background:#e4ebed;min-height:100vh}
 .admin-page{
   --ink:#193746;--muted:#526974;--quiet:#526974;--line:#c9d7dc;--surface:#f9fcfc;
   --paper:#e4ebed;--accent:#a32e27;--accent-soft:#fff0e8;--blue:#174c61;
