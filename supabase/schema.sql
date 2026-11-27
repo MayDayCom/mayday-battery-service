@@ -34,7 +34,7 @@ create index if not exists repair_batteries_request_idx on public.repair_batteri
 alter table public.repair_requests enable row level security;
 alter table public.repair_batteries enable row level security;
 revoke all on public.repair_requests, public.repair_batteries from anon, authenticated;
-grant select, update on public.repair_requests to authenticated;
+grant select, update, delete on public.repair_requests to authenticated;
 grant select on public.repair_batteries to authenticated;
 
 -- 브라우저 공개 키로 직접 INSERT하지 않고 검증 RPC를 통해서만 의뢰서를 받습니다.
@@ -61,7 +61,7 @@ end; $$;
 revoke all on function public.submit_repair_request(jsonb) from public;
 grant execute on function public.submit_repair_request(jsonb) to anon, authenticated;
 
--- Only the explicitly selected, authenticated admin email can read/update customer records.
+-- Only the explicitly selected, authenticated admin email can read/update/delete customer records.
 create policy "MayDay admin email can read requests" on public.repair_requests for select to authenticated
 using ((auth.jwt()->>'email') = 'maydaycom030@gmail.com');
 create policy "MayDay admin email can update requests" on public.repair_requests for update to authenticated
@@ -69,3 +69,7 @@ using ((auth.jwt()->>'email') = 'maydaycom030@gmail.com')
 with check ((auth.jwt()->>'email') = 'maydaycom030@gmail.com');
 create policy "MayDay admin email can read batteries" on public.repair_batteries for select to authenticated
 using ((auth.jwt()->>'email') = 'maydaycom030@gmail.com');
+
+-- Admin-only delete. Related battery rows are removed by the existing foreign key.
+create policy "MayDay admin email can delete requests" on public.repair_requests for delete to authenticated
+using ((select auth.jwt()->>'email') = 'maydaycom030@gmail.com');
