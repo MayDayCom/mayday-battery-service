@@ -600,3 +600,77 @@ body:has(.admin-page){background:#e4ebed;min-height:100vh}
   .admin-page .top-links{margin-left:auto}
   .admin-page .delete-dialog{padding:20px}
 }
+
+
+/* THEME CHANGE 2026-12-11 — customer Supabase Light, admin Linear Dark.
+ * Source: isolated checked-in preview palettes. Layout/typography existing CSS untouched.
+ * Rollback: backup/pre-supabase-linear-2026-12-11 at 97887898beb9d80d76c9cba1c4ebe25f737aa8bb.
+ */
+body:has(.request-page){background:#fafafa}
+.request-page{
+  --ink:#171717;--muted:#707070;--quiet:#707070;--line:#dfdfdf;
+  --surface:#fff;--paper:#fafafa;--accent:#148356;--accent-soft:#e5f8ef;
+  --blue:#3ecf8e;--blue-soft:#e5f8ef;--steel:#24b47e;--field:#fff;--support:#444;
+  color:#171717;color-scheme:light}
+.request-page .top{border-color:#dfdfdf}
+.request-page .brand,.request-page .brand small,.request-page .top-links span{color:#171717}
+.request-page .brandmark{border-color:#a7dfc7;background:#e5f8ef;color:#24b47e}
+.request-page .hero{background:#1c1c1c;color:#fff}
+.request-page .hero .eyebrow,.request-page .hero-pills{color:#e5f8ef}
+.request-page .workmark{color:#3ecf8e;border-color:#42614f}
+.request-page .card{background:#fff;border-color:#dfdfdf}
+.request-page .preflight-heading h2,.request-page .preflight-prices h3,.request-page .section-title h2{color:#171717}
+.request-page .price-row{color:#444;border-color:#dfdfdf}
+.request-page .price-row b{color:#171717}
+.request-page .preflight-warning{background:#e5f8ef;border-color:#24b47e}
+.request-page .preflight-warning h3{color:#136c4b}
+.request-page .preflight-warning p,.request-page .preflight-warning strong{color:#254c3c}
+.request-page .preflight-warning p:before{background:#24b47e}
+.request-page .field input,.request-page .field textarea,.request-page .field select{background:#fff;color:#171717;border-color:#dfdfdf}
+.request-page .field input:focus,.request-page .field textarea:focus,.request-page .field select:focus{border-color:#24b47e;box-shadow:0 0 0 2px #3ecf8e33}
+.request-page .privacy-copy{background:#fafafa;border-color:#dfdfdf;color:#444}
+.request-page .check input{accent-color:#24b47e}
+.request-page .primary{background:#3ecf8e;color:#171717}
+.request-page .primary:hover{background:#24b47e}
+
+
+.admin-page{--status-new:#fff0e8;--status-new-ink:#a32e27;--status-replied:#fff2c5;--status-replied-ink:#795e1f;--status-working:#dff1fa;--status-working-ink:#225c76;--status-done:#e1f5eb;--status-done-ink:#28724c}
+.admin-page .status-select[data-status="접수"]{background:var(--status-new);color:var(--status-new-ink)}
+.admin-page .status-select[data-status="답장완료"]{background:var(--status-replied);color:var(--status-replied-ink)}
+.admin-page .status-select[data-status="수리중"]{background:var(--status-working);color:var(--status-working-ink)}
+.admin-page .status-select[data-status="수리완료"]{background:var(--status-done);color:var(--status-done-ink)}
+body:has(.admin-page){background:#010102}
+.admin-page{--ink:#f7f8f8;--muted:#d0d6e0;--quiet:#8a8f98;--line:#34343a;--surface:#0f1011;--paper:#010102;--accent:#828fff;--blue:#5e6ad2;--steel:#828fff;--support:#d0d6e0;--status-new:#262242;--status-new-ink:#c3b8ff;--status-replied:#302b20;--status-replied-ink:#e1d19b;--status-working:#242b55;--status-working-ink:#a8b2ff;--status-done:#1a3322;--status-done-ink:#90d7a1;color:#f7f8f8;color-scheme:dark}
+.admin-page .top{border-color:#34343a}
+.admin-page .brand,.admin-page .brand small{color:#f7f8f8}
+.admin-page .brandmark{background:#18191a;border-color:#34343a;color:#828fff}
+.admin-page .top-links span{color:#d0d6e0}
+.admin-page .admin-title{background:#141516}
+.admin-page .admin-title p,.admin-page .admin-title .eyebrow{color:#d0d6e0}
+.admin-page .request-card,.admin-page .card{background:#0f1011;border-color:#34343a}
+.admin-page .request-top h2,.admin-page .request-batteries b,.admin-page .detail>b{color:#f7f8f8}
+.admin-page .request-top p,.admin-page .request-top h2 small,.admin-page .email-address,.admin-page .date,.admin-page .request-batteries small,.admin-page .detail p,.admin-page .admin-edit label{color:#d0d6e0}
+.admin-page .request-batteries>div,.admin-page .detail .extra{background:#18191a;color:#d0d6e0}
+.admin-page .detail,.admin-page .admin-edit{border-color:#34343a}
+.admin-page .search,.admin-page .secondary,.admin-page .toolbar select,.admin-page .admin-edit input,.admin-page .admin-edit textarea{background:#141516;border-color:#34343a;color:#f7f8f8}
+.admin-page .search input{color:#f7f8f8}
+.admin-page .reply-link{background:#252646;border-color:#5e6ad2;color:#d9dcff}
+.admin-page .admin-title .secondary{background:#252646;border-color:#5e6ad2;color:#e2e6ff}
+
+
+/* Color-only production refinements (no typography/layout changes). */
+.admin-page .field input,.admin-page .field textarea,.admin-page .field select{
+ background:#141516;border-color:#34343a;color:#f7f8f8;
+}
+.admin-page .field input::placeholder,.admin-page .field textarea::placeholder,
+.admin-page .search input::placeholder,.admin-page .admin-edit input::placeholder,
+.admin-page .admin-edit textarea::placeholder{color:#8a8f98}
+.admin-page .field>span,.admin-page .admin-login>p,.admin-page .admin-title .eyebrow{color:#d0d6e0}
+.admin-page .request-batteries b,.admin-page .detail>b{color:#f7f8f8}
+.admin-page .preflight-contact,.admin-page footer{color:#d0d6e0}
+.admin-page .detail .extra{background:#18191a;color:#d0d6e0;border-left-color:#828fff}
+.admin-page .delete-dialog{background:#141516;color:#f7f8f8;border-color:#34343a}
+.admin-page .delete-dialog p,.admin-page .delete-target span{color:#d0d6e0}
+.admin-page .delete-target{background:#18191a;border-color:#34343a}
+.admin-page .delete-dialog h2,.admin-page .delete-target strong{color:#f7f8f8}
+.admin-page .delete-dialog::backdrop{background:#010102a8}
