@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" data-design="linear">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배터리 수리 의뢰서 · Linear / Supabase 디자인 비교</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="shell request-page">
+<header class="top">
+  <div class="brand"><span class="brandmark" aria-hidden="true">▣</span><span>배터리스트 메이데이<small>배터리 수리·리필 의뢰</small></span></div>
+  <div class="top-links"><span class="channel-link">유튜브 채널</span><span class="admin-link">관리자</span></div>
+</header>
+<div class="demo-switch" role="group" aria-label="디자인 선택">
+  <button type="button" data-design="linear" aria-pressed="true">Linear 디자인</button>
+  <button type="button" data-design="supabase" aria-pressed="false">Supabase 디자인</button>
+  <span class="demo-text" id="design-description">어두운 배경 · 보라색 강조</span>
+</div>
+<p class="demo-info" role="note">디자인 비교 전용 · 실제 접수 불가 · 고객 정보 저장 없음 · 원본 수리 의뢰서와 무관</p>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">배터리 수리 접수서</div><h1>구독자 배터리 수리 의뢰</h1><div class="hero-pills"><span>수리 · 리필 상담</span><span>여러 배터리 한 번에 접수</span></div></div>
+  <div class="workmark" aria-hidden="true"><svg viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M11 22h91v42H11zM102 34h8v18h-8M17 28h79v30H17zM40 28v30m28-30v30"/><path d="M23 34h11v18H23zM46 34h16v18H46z" fill="currentColor" opacity=".25"/><path d="M74 34h16v18H74z" fill="#e6bc7c" stroke="#e6bc7c"/><path d="M11 13h91M11 9v8m91-8v8M11 70h99"/><path d="M51 20l8-11 8 11" stroke="#e6bc7c"/></svg></div>
+</section>
+<section class="preflight card" aria-label="접수 전 안내">
+  <div class="preflight-heading"><div><h2>접수 전 확인해주세요</h2><p>가격과 작업 가능 여부를 먼저 확인해주세요.</p></div></div>
+  <div class="preflight-grid">
+    <section class="preflight-block preflight-prices"><h3>힐티 배터리 별도 기준</h3>
+      <div class="price-row"><span>22V 5Ah 기준</span><b>120,000원</b></div>
+      <div class="price-row"><span>14.4V 기준</span><b>80,000원</b></div>
+      <p class="preflight-note">셀 가격과 적용 모델은 환율·재고에 따라 달라질 수 있습니다.</p>
+    </section>
+    <section class="preflight-block preflight-warning">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>작업 불가 및 반송 안내</h3>
+      <p><strong>기존 수리 이력이 있거나 침수된 배터리</strong>는 작업하지 않으며, <strong>도착 시 바로 반송합니다.</strong></p>
+      <p><strong>디월트 플렉스볼트, 보쉬 프로코어, 30V 초과 배터리팩</strong>은 작업하지 않습니다.</p>
+    </section>
+  </div>
+  <p class="preflight-contact">✉ 모든 안내와 답변은 이메일로 드립니다.</p>
+</section>
+<form class="form card" id="demo-form">
+  <section class="form-section"><div class="section-title"><h2>고객 정보</h2><p>연락처와 구독닉네임을 입력해주세요.</p></div><div class="section-fields">
+    <div class="grid two">
+      <label class="field"><span>성함 <i>*</i></span><input name="name" placeholder="성함을 입력해주세요" autocomplete="off"></label>
+      <label class="field"><span>연락처 <i>*</i> <small style="color:var(--accent);font-size:12px;font-weight:400;line-height:1.5">(원활한 연락을 위해 연락처를 다시 한번 확인해 주세요.)</small></span><input name="phone" type="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+      <label class="field"><span>이메일 <i>*</i> <small style="color:var(--accent);font-size:12px;font-weight:400;line-height:1.5">(답변을 받으실 이메일 주소가 정확한지 다시 한번 확인해 주세요.)</small></span><input name="email" type="email" placeholder="답변을 받을 이메일" autocomplete="off"></label>
+      <label class="field"><span>구독닉네임 <i>*</i></span><input name="youtube_nickname" placeholder="유튜브 구독에 사용하는 닉네임" autocomplete="off"></label>
+    </div>
+    <label class="field"><span>주소 (택배 수령) <i>*</i></span><textarea name="address" rows="2" placeholder="택배를 받을 주소를 입력해주세요"></textarea></label>
+  </div></section>
+  <section class="form-section"><div class="section-title"><h2>배터리 정보</h2><p>배터리 종류와 수량을 편하게 적어주세요.</p></div><div class="section-fields">
+    <label class="field"><span>제조사 / 전압 / 용량 / 모델명 <i>*</i></span><textarea name="battery_details" rows="4" placeholder="예: 마끼다 18V 6.0Ah BL1860B 3개&#10;밀워키 M18 5.0Ah 2개"></textarea></label>
+  </div></section>
+  <section class="form-section"><div class="section-title"><h2>수리 내용</h2><p>증상과 요청사항을 가능한 자세히 적어주세요.</p></div><div class="section-fields">
+    <label class="field"><span>고장 증상 <i>*</i></span><textarea name="symptoms" rows="4" placeholder="배터리별 증상과 발생 상황을 적어주세요"></textarea></label>
+    <label class="field"><span>원하시는 작업 <i>*</i></span><select name="repair_option"><option value="" selected disabled>선택해주세요</option><option>수리</option><option>리필</option><option>점검 후 가능한 작업</option></select></label>
+    <label class="field"><span>추가 요청사항</span><textarea name="extra_request" rows="3" placeholder="비용 문의, 사전 연락 등"></textarea></label>
+  </div></section>
+  <section class="form-section"><div class="section-title"><h2>개인정보 수집 및 이용 동의</h2><p>접수 처리와 택배 발송을 위해 필요한 정보만 수집합니다.</p></div><div class="section-fields">
+    <div class="privacy-copy">수집 항목: 성함, 연락처, 이메일, 구독닉네임, 주소, 배터리 및 수리 정보<br>이용 목적: 의뢰 구분, 수리 상담·작업·택배 발송 및 고객 응대<br>보유 기간: 택배 발송 후 3개월까지 또는 목적 달성 후 즉시 파기<br>동의를 거부할 수 있으며, 거부 시 의뢰 접수가 어렵습니다.</div>
+    <label class="check"><input type="checkbox" name="privacy"><span>개인정보 수집 및 이용에 동의합니다. <b>(필수)</b></span></label>
+    <p class="packing-note">배터리를 보내실 때 포장 안에 성함·연락처·주소와 배터리 정보를 함께 적어 넣어주세요.</p>
+  </div></section>
+  <div class="request-actions"><p class="secure-note">▣ 의뢰 정보는 관리자만 확인할 수 있습니다.</p><button class="primary submit" type="submit">수리 의뢰 접수하기</button></div>
+</form>
+<footer>배터리스트 메이데이 · 배터리 수리 및 리필 상담 · 비교 전용</footer>
+</main>
+<script>
+(function(){
+  const buttons=document.querySelectorAll('.demo-switch button[data-design]');
+  const desc=document.getElementById('design-description');
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.design;
+    document.documentElement.dataset.design=t;
+    buttons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.design===t)));
+    desc.textContent=t==='linear'?'어두운 배경 · 보라색 강조':'밝은 배경 · 에메랄드 강조';
+  }));
+  document.getElementById('demo-form').addEventListener('submit',function(event){
+    event.preventDefault();
+    window.alert('디자인 비교 전용입니다. 실제 의뢰는 접수되지 않습니다.');
+  });
+})();
+</script>
+</body></html>
