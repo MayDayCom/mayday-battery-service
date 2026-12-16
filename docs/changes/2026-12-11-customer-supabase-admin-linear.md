@@ -47,3 +47,28 @@ git push origin main
 **전체 저장소 스냅샷:** https://github.com/MayDayCom/mayday-battery-service/tree/backup/pre-supabase-linear-2026-12-11
 
 주의: 전체 브랜치 리셋/강제 푸시는 이후 작업을 지울 수 있으므로 사용하지 않음.
+
+
+## 이메일 도메인 선택
+
+- 변경 날짜: 2026-12-16 (KST)
+- 백업 브랜치: `backup/pre-email-domain-2026-12-16` (변경 전 main 전체 스냅샷)
+- 기능 커밋: `847e02cda8ad59633c4d54a6e7b5798ff01294dd`
+- 모바일 레이아웃 커밋: `9d3c4296883a8a9db3a6b7cc02255b040e8f1c30`
+- 이메일 아이디와 도메인을 분리하고 Gmail, Naver, Daum, Kakao, Hanmail, Nate, Outlook, iCloud 선택지를 추가.
+- 직접 도메인 입력과 완성된 이메일 주소 붙여넣기를 지원.
+- 제출 시 기존과 동일한 단일 `email` 문자열로 조합해 Supabase RPC에 전달. DB 스키마와 관리자 화면은 변경하지 않음.
+- main 반영 시 GitHub Pages 자동 배포가 실행될 수 있음.
+- 변경 범위와 diff를 확인했으며 자동화 테스트는 실행하지 않음.
+
+복구하려면 main에서 아래 순서로 두 커밋을 되돌림:
+
+```bash
+git checkout main
+git pull --ff-only origin main
+git revert --no-edit 9d3c4296883a8a9db3a6b7cc02255b040e8f1c30
+git revert --no-edit 847e02cda8ad59633c4d54a6e7b5798ff01294dd
+git push origin main
+```
+
+전체 변경 전 스냅샷: https://github.com/MayDayCom/mayday-battery-service/tree/backup/pre-email-domain-2026-12-16
