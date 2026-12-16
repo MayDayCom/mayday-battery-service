@@ -100,3 +100,13 @@ git revert --no-edit 9d97ad3f04a4e1229160f6bbfa719cd0d4029b85
 git push origin main
 ```
 
+
+
+## 이메일 입력 화면 최종 수정
+
+- 변경 전 백업: `backup/pre-full-email-input-2026-12-16`
+- 단일 이메일 입력 UI: `9d97ad3f04a4e1229160f6bbfa719cd0d4029b85`
+- 입력 배치: `f774e48b1af0973d6f9e4a39cd03e9df94145e83`
+- 안내 문구: `915ffb88c11b49d4dcc2c29e469ac7a529eafd24`
+- JSX 수정: `b21a4f2fb8d212a9fe13e8b97ef5e700824910e0`
+- GitHub Actions 빌드와 Pages 배포: 성공 확인
