@@ -676,7 +676,7 @@ body:has(.admin-page){background:#010102}
 .admin-page .delete-dialog::backdrop{background:#010102a8}
 
 
-/* Email address entry: local part plus a selectable domain. */
+/* Keep the full email address and domain selector on one row. */
 .request-page .email-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.8fr);gap:8px;min-width:0}
-.request-page .email-entry .email-custom-domain{grid-column:1/-1}
+.request-page .email-entry>*{min-width:0}
 @media(max-width:380px){.request-page .email-entry{grid-template-columns:minmax(0,1fr) minmax(118px,.9fr);gap:6px}}
