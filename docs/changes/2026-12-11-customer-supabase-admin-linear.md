@@ -56,6 +56,7 @@ git push origin main
 - 기능 커밋: `847e02cda8ad59633c4d54a6e7b5798ff01294dd`
 - 모바일 레이아웃 커밋: `9d3c4296883a8a9db3a6b7cc02255b040e8f1c30`
 - 이메일 형식 검증 수정 커밋: `d11dabedb876dbaa72d706a7c14194cb9375cdd9`
+- 빌드 오류 수정 커밋: `3edfcef8f43bf94edcb395762fbe61dafa2dd9f8`
 - 이메일 아이디와 도메인을 분리하고 Gmail, Naver, Daum, Kakao, Hanmail, Nate, Outlook, iCloud 선택지를 추가.
 - 직접 도메인 입력과 완성된 이메일 주소 붙여넣기를 지원.
 - 제출 시 기존과 동일한 단일 `email` 문자열로 조합해 Supabase RPC에 전달. DB 스키마와 관리자 화면은 변경하지 않음.
@@ -67,6 +68,7 @@ git push origin main
 ```bash
 git checkout main
 git pull --ff-only origin main
+git revert --no-edit 3edfcef8f43bf94edcb395762fbe61dafa2dd9f8
 git revert --no-edit d11dabedb876dbaa72d706a7c14194cb9375cdd9
 git revert --no-edit 9d3c4296883a8a9db3a6b7cc02255b040e8f1c30
 git revert --no-edit 847e02cda8ad59633c4d54a6e7b5798ff01294dd
