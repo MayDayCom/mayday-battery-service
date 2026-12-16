@@ -110,3 +110,11 @@ git push origin main
 - 안내 문구: `915ffb88c11b49d4dcc2c29e469ac7a529eafd24`
 - JSX 수정: `b21a4f2fb8d212a9fe13e8b97ef5e700824910e0`
 - GitHub Actions 빌드와 Pages 배포: 성공 확인
+
+
+## 연락 방법 안내 문구 수정
+
+- 변경 날짜: 2026-12-16 (KST)
+- 백업 브랜치: `backup/pre-contact-method-copy-2026-12-16`
+- 수정 커밋: `e32ae1171edbbacb272aedcaf801eb29440f9bac`
+- 의뢰 안내 문구를 “모든 안내와 답변은 이메일 혹은 문자로 드립니다.”로 변경.
