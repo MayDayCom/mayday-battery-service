@@ -674,3 +674,9 @@ body:has(.admin-page){background:#010102}
 .admin-page .delete-target{background:#18191a;border-color:#34343a}
 .admin-page .delete-dialog h2,.admin-page .delete-target strong{color:#f7f8f8}
 .admin-page .delete-dialog::backdrop{background:#010102a8}
+
+
+/* Email address entry: local part plus a selectable domain. */
+.request-page .email-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.8fr);gap:8px;min-width:0}
+.request-page .email-entry .email-custom-domain{grid-column:1/-1}
+@media(max-width:380px){.request-page .email-entry{grid-template-columns:minmax(0,1fr) minmax(118px,.9fr);gap:6px}}
