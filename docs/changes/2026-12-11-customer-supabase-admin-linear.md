@@ -76,3 +76,27 @@ git push origin main
 ```
 
 전체 변경 전 스냅샷: https://github.com/MayDayCom/mayday-battery-service/tree/backup/pre-email-domain-2026-12-16
+
+
+## 이메일 입력칸 단일화
+
+- 변경 날짜: 2026-12-16 (KST)
+- 변경 전 백업: `backup/pre-full-email-input-2026-12-16`
+- UI 커밋: `9d97ad3f04a4e1229160f6bbfa719cd0d4029b85`
+- 레이아웃 커밋: `f774e48b1af0973d6f9e4a39cd03e9df94145e83`
+- 이메일 전체 주소를 왼쪽 입력칸 하나에서 입력·확인하게 수정.
+- 공통 도메인 선택 시 왼쪽 주소에 도메인을 붙여 표시.
+- 직접 입력 선택 시 별도 입력칸 없이 왼쪽 칸에 전체 주소 입력.
+- 이메일 붙여넣기와 기존 Supabase 단일 이메일 저장 방식 유지.
+- DB 스키마와 관리자 화면 변경 없음.
+
+이 변경만 되돌릴 때:
+
+```bash
+git checkout main
+git pull --ff-only origin main
+git revert --no-edit f774e48b1af0973d6f9e4a39cd03e9df94145e83
+git revert --no-edit 9d97ad3f04a4e1229160f6bbfa719cd0d4029b85
+git push origin main
+```
+
