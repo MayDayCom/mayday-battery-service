@@ -686,3 +686,9 @@ body:has(.admin-page){background:#010102}
 .live-alerts small:not(:empty){flex-basis:100%;font-size:13px}
 .live-alerts small:empty{display:none}
 .live-alerts button.secondary{min-height:36px;padding:8px 12px;font-size:13px}
+
+.admin-page .secondary:is(:hover,:focus-visible){background:#292b32;border-color:#676b82;color:#f7f8f8}
+.admin-page .admin-title .secondary:hover{background:#343765;color:#fff}
+.admin-page .secondary:focus-visible{outline:2px solid #a2abff;outline-offset:3px}
+.admin-page .secondary:enabled:active{background:#383c62;color:#fff}
+.admin-page .live-alerts .secondary:disabled{background:#22242b;color:#ced2df;opacity:1}
