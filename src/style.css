@@ -536,11 +536,11 @@ body:has(.admin-page){background:#e4ebed;min-height:100vh}
 .admin-page .admin-title p,.admin-page .admin-title .eyebrow{color:#dcebf0}
 .admin-page .eyebrow{font-weight:600;letter-spacing:0;color:var(--steel)}
 .admin-page .admin-title .secondary{background:#f9fcfc;border-color:#d7e5e8;color:var(--blue)}
-.admin-page .admin-title .secondary:hover{background:#e4ebed}
+
 .admin-page .primary{background:var(--blue);color:#fff;border:0;border-radius:8px;font-weight:600;min-height:44px}
 .admin-page .primary:hover{background:#123b4c}
 .admin-page .secondary,.admin-page .add-btn{background:#fff;border:1px solid var(--line);color:var(--support);border-radius:8px}
-.admin-page .secondary:hover,.admin-page .add-btn:hover{background:#edf3f5}
+.admin-page .secondary:hover,.admin-page .add-btn:hover{background:#292b32;color:#f7f8f8}
 .admin-page .field>span,.admin-page .admin-edit label{color:var(--ink)}
 .admin-page .admin-login>p{color:var(--muted)}
 .admin-page .field input,.admin-page .field textarea,.admin-page .field select,.admin-page .toolbar select,.admin-page .search input,.admin-page .admin-edit input,.admin-page .admin-edit textarea{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px}
@@ -685,10 +685,19 @@ body:has(.admin-page){background:#010102}
 .live-alerts strong{color:#68d9b5;margin-right:auto}
 .live-alerts small:not(:empty){flex-basis:100%;font-size:13px}
 .live-alerts small:empty{display:none}
-.live-alerts button.secondary{min-height:36px;padding:8px 12px;font-size:13px}
+.admin-page .live-alerts button.secondary{
+  min-height:36px;padding:8px 12px;font-size:13px;
+  background:#252646;color:#e2e6ff;border-color:#5e6ad2;
+  -webkit-text-fill-color:currentColor;
+}
+.admin-page .live-alerts button.secondary:focus-visible{outline:2px solid #a2abff;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .admin-page .live-alerts button.secondary:enabled:hover{background:#343765;color:#fff}
+}
+.admin-page .live-alerts button.secondary:enabled:active{background:#414687;color:#fff}
 
 .admin-page .secondary:is(:hover,:focus-visible){background:#292b32;border-color:#676b82;color:#f7f8f8}
 .admin-page .admin-title .secondary:hover{background:#343765;color:#fff}
 .admin-page .secondary:focus-visible{outline:2px solid #a2abff;outline-offset:3px}
 .admin-page .secondary:enabled:active{background:#383c62;color:#fff}
-.admin-page .live-alerts .secondary:disabled{background:#22242b;color:#ced2df;opacity:1}
+.admin-page .live-alerts button.secondary:disabled{background:#22242b;color:#ced2df;opacity:1}
