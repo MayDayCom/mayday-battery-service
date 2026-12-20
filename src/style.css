@@ -680,3 +680,9 @@ body:has(.admin-page){background:#010102}
 .request-page .email-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.8fr);gap:8px;min-width:0}
 .request-page .email-entry>*{min-width:0}
 @media(max-width:380px){.request-page .email-entry{grid-template-columns:minmax(0,1fr) minmax(118px,.9fr);gap:6px}}
+
+.live-alerts{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 18px;font-size:13px}
+.live-alerts strong{color:#68d9b5;margin-right:auto}
+.live-alerts small:not(:empty){flex-basis:100%;font-size:13px}
+.live-alerts small:empty{display:none}
+.live-alerts button.secondary{min-height:36px;padding:8px 12px;font-size:13px}
